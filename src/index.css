@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-bg: #050816;
+  --color-neon-blue: #00f0ff;
+  --color-neon-purple: #bd00ff;
+  --color-neon-cyan: #00ffd1;
+  --color-neon-pink: #ff007a;
+}
+
+/* Base resets & scrollbar styling */
+html, body {
+  background-color: #050816;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: auto; /* Handled by Lenis */
+}
+
+/* Custom Webkit scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #02040a;
+}
+::-webkit-scrollbar-thumb {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-blue);
+  box-shadow: 0 0 10px var(--color-neon-blue);
+}
+
+/* Premium Glow effects */
+.glow-blue {
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+}
+.glow-purple {
+  text-shadow: 0 0 15px rgba(189, 0, 255, 0.6);
+}
+.glow-cyan {
+  text-shadow: 0 0 15px rgba(0, 255, 209, 0.6);
+}
+
+.box-glow-blue {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+}
+.box-glow-purple {
+  box-shadow: 0 0 25px rgba(189, 0, 255, 0.25);
+}
+.box-glow-cyan {
+  box-shadow: 0 0 25px rgba(0, 255, 209, 0.25);
+}
+
+/* Glassmorphism custom components */
+.glass-panel {
+  background: rgba(10, 15, 30, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  transform: translateY(-4px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+}
+
+/* Timeline vertical line glow */
+.timeline-line-glow {
+  box-shadow: 0 0 12px 2px rgba(0, 240, 255, 0.7);
+}
+
+/* Lens Vignette & Background Radial gradients */
+.bg-radial-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(189, 0, 255, 0.12) 0%, rgba(0, 240, 255, 0.06) 50%, rgba(5, 8, 22, 0) 100%);
+}
+
+.bg-radial-hero {
+  background: radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.15) 0%, rgba(189, 0, 255, 0.08) 45%, rgba(5, 8, 22, 0) 80%);
+}
+
+/* Animated scanner line */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanner-effect {
+  position: relative;
+  overflow: hidden;
+}
+.scanner-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 48%, rgba(0, 240, 255, 0.3) 50%, transparent 52%);
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+}
+
